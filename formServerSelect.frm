@@ -1,10 +1,10 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} formServerSelect 
    Caption         =   "サーバー選択"
-   ClientHeight    =   2364
-   ClientLeft      =   96
-   ClientTop       =   408
-   ClientWidth     =   3144
+   ClientHeight    =   2359
+   ClientLeft      =   100
+   ClientTop       =   410
+   ClientWidth     =   3140
    OleObjectBlob   =   "formServerSelect.frx":0000
    StartUpPosition =   1  'オーナー フォームの中央
 End
@@ -16,6 +16,9 @@ Attribute VB_Exposed = False
 
 
 
+'
+' formServerSelect
+'
 
 
 Private Sub UserForm_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)
@@ -40,7 +43,20 @@ Private Sub btnOK_Click()
     Unload Me
 '    On Error GoTo MyError
     Set HyouShow.MyCon = New ADODB.Connection
-    HyouShow.MyCon.connectionString = "Provider=SQLOLEDB;Data Source=" & serverName & "\SQLEXPRESS;Initial Catalog=Sw;User ID=Sw;Password=;"
+    If serverName <> "localhost" Then
+        HyouShow.MyCon.connectionString = _
+            "Provider=SQLOLEDB;" & _
+            "Data Source=" & serverName & "\SQLEXPRESS;" & _
+            "Initial Catalog=Sw;" & _
+            "User ID=Sw;" & _
+            "Password=;"
+    Else
+        HyouShow.MyCon.connectionString = _
+            "Provider=SQLOLEDB;" & _
+            "Data Source=localhost\SQLEXPRESS;" & _
+            "Initial Catalog=Sw;" & _
+            "Integrated Security=SSPI;"
+    End If
     HyouShow.MyCon.Open
     Dim eventPick As formEventNoPick
     Set eventPick = New formEventNoPick
