@@ -174,7 +174,7 @@ Sub get_race_title(ByVal prgNo As Integer, ByRef Class As String, _
     If formEventNoPick.class_based_race("") Then
         myQuery = "SELECT クラス.クラス名称 as クラス, プログラム.性別コード as 性別, " & _
               "距離.距離 as 距離, プログラム.種目コード as 種目 FROM プログラム " + _
-              " INNER JOIN クラス ON クラス.クラス番号=プログラム.クラス番号 " + _
+              " left JOIN クラス ON クラス.クラス番号=プログラム.クラス番号 " + _
               " INNER JOIN 距離 ON 距離.距離コード = プログラム.距離コード " + _
               " WHERE プログラム.大会番号 = " & EventNo & " AND " + _
               " クラス.大会番号 = " & EventNo & " AND " & _
@@ -412,7 +412,7 @@ Function fill_out_form2(prgNo As Integer, printenable As Boolean) As Boolean
 "            and プログラム.大会番号=記録.大会番号" & _
 "       inner join 距離 on 距離.距離コード=プログラム.距離コード" & _
 "       inner join 種目 on 種目.種目コード=プログラム.種目コード" & _
-"       inner join クラス on クラス.大会番号=記録.大会番号" & _
+"       left join クラス on クラス.大会番号=記録.大会番号" & _
 "                        and クラス.クラス番号=記録.新記録判定クラス" & _
 "       left join 所属 as 所属1 on 所属1.所属番号=選手.所属番号1 and 所属1.大会番号=記録.大会番号 " & _
 "       left join 所属 as 所属2 on 所属2.所属番号=選手.所属番号2 and 所属2.大会番号=記録.大会番号 " & _
@@ -525,7 +525,7 @@ Function fill_out_form2(prgNo As Integer, printenable As Boolean) As Boolean
        
         Call fill_junni(slideNo, junni)
 
-        Call show(slideNo, "クラス", myRecordset!クラス名称)
+        Call show(slideNo, "クラス", if_not_null_string(myRecordset!クラス名称))
         Call show(slideNo, "性別", myRecordset!性別)
     
         Call show(slideNo, "距離", myRecordset!距離)

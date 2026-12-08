@@ -2,9 +2,9 @@ VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} formEventNoPick 
    Caption         =   "大会選択"
    ClientHeight    =   6900
-   ClientLeft      =   96
-   ClientTop       =   408
-   ClientWidth     =   6984
+   ClientLeft      =   100
+   ClientTop       =   410
+   ClientWidth     =   6980
    OleObjectBlob   =   "formEventNoPick.frx":0000
    StartUpPosition =   1  'オーナー フォームの中央
 End
@@ -13,6 +13,7 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+
 
 
 
@@ -59,8 +60,10 @@ Private Sub btnClose_Click()
 
     HyouShow.MyCon.Close
     Set HyouShow.MyCon = Nothing
-
+    
     Unload Me
+ 
+
 End Sub
 
 Private Sub listEvent_KeyDown(ByVal KeyCode As MSForms.ReturnInteger, ByVal Shift As Integer)
@@ -266,8 +269,8 @@ Private Sub btnOK_Click()
     If ClassExist Then
         Call HyouShow.init_class("")
     End If
-    
-    Unload Me
+    Set formPrgNoPick.caller = Me
+    Me.Hide
     formPrgNoPick.show vbModeless
 End Sub
 

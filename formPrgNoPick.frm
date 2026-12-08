@@ -2,9 +2,9 @@ VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} formPrgNoPick 
    Caption         =   "競技選択"
    ClientHeight    =   7344
-   ClientLeft      =   96
-   ClientTop       =   408
-   ClientWidth     =   9540
+   ClientLeft      =   100
+   ClientTop       =   410
+   ClientWidth     =   9540.001
    OleObjectBlob   =   "formPrgNoPick.frx":0000
    StartUpPosition =   1  'オーナー フォームの中央
 End
@@ -17,6 +17,8 @@ Attribute VB_Exposed = False
 
 
 
+Public caller As Object
+
 '
 '  formPrgNoPick
 '
@@ -24,6 +26,12 @@ Public LastRow As Integer
 Private NextRunTime As Single
 Private Running As Boolean
 
+Private Sub UserForm_Initialize()
+
+    tbxJunniTop.IMEMode = fmIMEModeAlpha
+    tbxJunniLast.IMEMode = fmIMEModeAlpha
+
+End Sub
 Private Sub btnAutoExe_Click()
     If Running = False Then
         btnAutoExe.Caption = "停止"
@@ -156,7 +164,8 @@ End Sub
 
 
 Private Sub btnClose_Click()
-    Unload Me
+    Me.Hide
+    caller.show vbModeless
 End Sub
 
 Private Sub btnOption_Click()
